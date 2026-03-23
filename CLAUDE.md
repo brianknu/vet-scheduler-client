@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project
 
@@ -18,12 +18,17 @@ npm run dev
 # Type-check
 npx tsc --noEmit
 
+# Lint
+npm run lint
+
 # Production build (outputs to dist/)
 npm run build
 
 # Preview production build locally
 npm run preview
 ```
+
+There is no test runner configured. Tests do not exist yet.
 
 ## Environment
 
@@ -51,8 +56,8 @@ src/
     BookingPage.tsx       Book a new appointment
     MyAppointmentsPage.tsx View appointment history
     NotFoundPage.tsx
-  App.tsx           BrowserRouter + route tree
-  main.tsx          QueryClientProvider entry point
+  App.tsx           BrowserRouter + route tree (/ redirects to /book)
+  main.tsx          QueryClientProvider entry point (staleTime: 30s, retry: 1)
 ```
 
 **Request flow:** `React component → TanStack Query hook → api/* function → fetch → Go /api/v1`
